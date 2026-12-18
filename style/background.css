@@ -6,6 +6,9 @@ body {
   /* Disable scroll feature */
   overflow: hidden;
 
+  /* Do not repeat background */
+  background-repeat: no-repeat;
+
   /* Set the default background position */
   background-position: center;
 }
