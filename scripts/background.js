@@ -1,7 +1,7 @@
 function setup_background(current_year, current_month) {
   function adjust_background(element, image_height, image_width, focus_position_x, focus_position_y) {
     if (window.innerHeight / window.innerWidth > image_height / image_width) {
-      element.style.background = "auto 100%";
+      element.style.backgroundSize = "auto 100%";
       element.style.backgroundPositionX = focus_position_x;
     } else {
       element.style.backgroundSize = "100% auto";
