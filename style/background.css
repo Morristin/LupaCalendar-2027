@@ -1,0 +1,11 @@
+html,
+body {
+  /* Make background fullscreen */
+  height: 100%;
+
+  /* Disable scroll feature */
+  overflow: hidden;
+
+  /* Set the default background position */
+  background-position: center;
+}
