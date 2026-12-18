@@ -11,7 +11,9 @@
 
   <body>
     <script>
-      setup_background(new Date().getMonth() + 1);
+      const current_year = new Date().getFullYear();
+      const current_month = new Date().getMonth() + 1;
+      setup_background(current_year, current_month);
     </script>
   </body>
 </html>

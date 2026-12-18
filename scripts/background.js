@@ -1,4 +1,12 @@
-function setup_background(current_month) {
+function setup_background(current_year, current_month) {
+  if (current_year !== 2027) {
+    if (current_year < 2027) alert("2027 has not come yet ฅ(≧ω≦)ฅ");
+    else if (current_year > 2027) alert("2027 has been past already ฅ(≧ω≦)ฅ");
+
+    document.body.style.backgroundImage = `url("resources/blank.png")`;
+    return `Use blank background as current year is not 2027.`;
+  }
+
   const background_image = String(current_month).padStart(2, "0") + ".png";
   document.body.style.backgroundImage = `url("resources/calendar/2027/${background_image}")`;
 
@@ -14,4 +22,6 @@ function setup_background(current_month) {
     document.body.style.backgroundSize = "100% auto";
     document.body.style.backgroundPositionY = (window.innerHeight / window.innerWidth > 0.618 ? calendar_position_y : lupa_position_y)[current_month];
   }
+
+  return `Set background using calendar image: ${background_image}.`;
 }
