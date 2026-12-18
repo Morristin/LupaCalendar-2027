@@ -1,9 +1,20 @@
 function setup_background(current_year, current_month) {
+  function adjust_background(element, image_height, image_width, focus_position_x, focus_position_y) {
+    if (window.innerHeight / window.innerWidth > image_height / image_width) {
+      element.style.background = "auto 100%";
+      element.style.backgroundPositionX = focus_position_x;
+    } else {
+      element.style.backgroundSize = "100% auto";
+      element.style.backgroundPositionY = focus_position_y;
+    }
+  }
+
   if (current_year !== 2027) {
     if (current_year < 2027) alert("2027 has not come yet ฅ(≧ω≦)ฅ");
     else if (current_year > 2027) alert("2027 has been past already ฅ(≧ω≦)ฅ");
 
     document.body.style.backgroundImage = `url("resources/blank.png")`;
+    adjust_background(document.body, 1000, 1500, "61.8%", "center");
     return `Use blank background as current year is not 2027.`;
   }
 
@@ -15,13 +26,8 @@ function setup_background(current_year, current_month) {
   const lupa_position_x = { 1: "center", 2: "61.80%", 3: "38.20%", 4: "center", 5: "38.20%", 6: "center", 7: "61.80%", 8: "38.20%", 9: "center", 10: "61.80%", 11: "38.20%", 12: "61.80%" };
   const lupa_position_y = { 1: "61.80%", 2: "38.20%", 3: "center", 4: "38.20%", 5: "38.20%", 6: "61.80%", 7: "61.80%", 8: "38.20%", 9: "bottom", 10: "38.20%", 11: "bottom", 12: "38.20%" };
 
-  if (window.innerHeight / window.innerWidth > 1080 / 1920) {
-    document.body.style.backgroundSize = "auto 100%";
-    document.body.style.backgroundPositionX = (window.innerHeight / window.innerWidth < 1 ? calendar_position_x : lupa_position_x)[current_month];
-  } else {
-    document.body.style.backgroundSize = "100% auto";
-    document.body.style.backgroundPositionY = (window.innerHeight / window.innerWidth > 0.618 ? calendar_position_y : lupa_position_y)[current_month];
-  }
-
+  const focus_position_x = (window.innerHeight / window.innerWidth < 1 ? calendar_position_x : lupa_position_x)[current_month];
+  const focus_position_y = (window.innerHeight / window.innerWidth > 0.382 ? calendar_position_y : lupa_position_y)[current_month];
+  adjust_background(document.body, 1080, 1920, focus_position_x, focus_position_y);
   return `Set background using calendar image: ${background_image}.`;
 }
