@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+  </head>
+
+  <body>
+    <script>
+      const current_month = new Date().getMonth() + 1;
+      const background_image = String(current_month).padStart(2, "0") + ".png";
+      document.body.style.backgroundImage = `url("resources/calendar/2027/${background_image}")`;
+    </script>
+  </body>
+</html>
