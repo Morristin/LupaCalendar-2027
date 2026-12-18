@@ -18,7 +18,10 @@ function setup_background(current_year, current_month) {
     return `Use blank background as current year is not 2027.`;
   }
 
-  const background_image = String(current_month).padStart(2, "0") + ".png";
+  // Use parameter to construct date for better encapsulation.
+  const current_date = new Date(2027, current_month - 1, 1);
+  const current_month_string = Intl.DateTimeFormat("en-US", { month: "long" }).format(current_date);
+  const background_image = String(current_month).padStart(2, "0") + " " + current_month_string + ".png";
   document.body.style.backgroundImage = `url("resources/calendar/2027/${background_image}")`;
 
   const calendar_position_x = { 1: "right", 2: "left", 3: "right", 4: "right", 5: "right", 6: "right", 7: "left", 8: "right", 9: "left", 10: "left", 11: "right", 12: "left" };
@@ -29,5 +32,5 @@ function setup_background(current_year, current_month) {
   const focus_position_x = (window.innerHeight / window.innerWidth < 1 ? calendar_position_x : lupa_position_x)[current_month];
   const focus_position_y = (window.innerHeight / window.innerWidth > 0.382 ? calendar_position_y : lupa_position_y)[current_month];
   adjust_background(document.body, 1080, 1920, focus_position_x, focus_position_y);
-  return `Set background using calendar image: ${background_image}.`;
+  return `Set background using calendar image for ${current_month_string}.`;
 }
