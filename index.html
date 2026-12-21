@@ -11,7 +11,31 @@
     <script src="scripts/hash_route.js"></script>
   </head>
 
-  <body>
+  <body onclick="if (location.hash === '') location.hash = '#/settings';">
+    <dialog id="settings" closedby="any">
+      <header>
+        <h1>Settings</h1>
+        <button commandfor="settings" command="request-close">
+          <svg><use href="icons/x-circle.svg#x-circle"></use></svg>
+        </button>
+      </header>
+      <hr />
+
+      <section>
+        <label>
+          <span>
+            <p>About</p>
+            <small>Learn more about this project.</small>
+          </span>
+          <button onclick="location.hash = '#/about'">
+            <svg><use href="icons/globe.svg#globe"></use></svg>
+          </button>
+        </label>
+      </section>
+    </dialog>
+
+    <dialog id="about" closedby="any"></dialog>
+
     <script>
       const routes = ["settings", "about"];
       for (const route of routes) register_route(route)();
