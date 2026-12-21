@@ -1,14 +1,8 @@
 html,
 body {
-  /* Make background fullscreen */
-  height: 100%;
-
-  /* Disable scroll feature */
-  overflow: hidden;
-
-  /* Do not repeat background */
+  margin: 0vh;
+  height: 100vh;
   background-repeat: no-repeat;
-
-  /* Set the default background position */
-  background-position: center;
+  background-position-x: center;
+  background-position-y: center;
 }
