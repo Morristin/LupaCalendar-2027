@@ -1,0 +1,78 @@
+dialog {
+  width: 40vw;
+  max-width: 36rem;
+
+  border-width: 0.25rem;
+  border-radius: min(1rem, 2vw);
+
+  font: 1rem sans-serif;
+
+  /* Limit min width for mobile display */
+  min-width: min(14rem, calc(100vw - 8rem));
+
+  /* Transparent background with shadow */
+  color: rgb(from CanvasText r g b / 100%);
+  border-color: rgb(from Canvas r g b / 20%);
+  background-color: rgb(from Canvas r g b / 80%);
+  box-shadow: 0 0 4rem 4rem rgb(from Canvas r g b / 50%);
+
+  /* Increase padding for large display */
+  padding-top: max(1rem, min(calc(6vh - 4rem), 1.5rem));
+  padding-bottom: max(1rem, min(calc(6vh - 4rem), 1.5rem));
+  padding-left: max(1rem, min(calc(8vw - 4rem), 2rem));
+  padding-right: max(1rem, min(calc(8vw - 4rem), 2rem));
+}
+
+dialog::backdrop {
+  /* Blurred grey backdrop */
+  backdrop-filter: blur(8px);
+  background: rgb(from Canvas r g b / 50%);
+}
+
+dialog > header,
+dialog > hr,
+dialog > section > label {
+  display: flex;
+
+  /* Make flex the same */
+  align-items: center;
+  justify-content: space-between;
+
+  /* Align on mobile display */
+  min-width: 12rem;
+}
+
+dialog > section > label > span {
+  display: flex;
+  flex-direction: column;
+
+  /* Compact */
+  margin: 0rem;
+  row-gap: 0rem;
+}
+
+dialog > hr {
+  border-width: 0.0625rem;
+  border-radius: 0.0625rem;
+  border-style: solid none solid;
+
+  color: rgb(from CanvasText r g b / 20%);
+  border-color: rgb(from CanvasText r g b / 20%);
+
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+dialog > header > h1 {
+  margin: 0rem;
+  font-size: 1.2rem;
+}
+
+dialog > section > label > span > p {
+  margin: 0rem;
+}
+
+dialog > section > label > span > small {
+  font-size: 0.8rem;
+  color: rgb(from CanvasText calc(r/2) calc(g/2) calc(b/2) / 80%);
+}
