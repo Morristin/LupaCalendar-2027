@@ -8,10 +8,14 @@
     <meta name="viewport" content="width=device-width" />
     <link rel="stylesheet" href="style/background.css" />
     <script src="scripts/background.js"></script>
+    <script src="scripts/hash_route.js"></script>
   </head>
 
   <body>
     <script>
+      const routes = ["settings", "about"];
+      for (const route of routes) register_route(route)();
+
       const search_param = new URL(location.href).searchParams;
       if (search_param.has("month")) setup_background(2027, Number(search_param.get("month")));
       else setup_background(new Date().getFullYear(), new Date().getMonth() + 1);
