@@ -14,7 +14,7 @@ dialog {
   color: rgb(from CanvasText r g b / 100%);
   border-color: rgb(from Canvas r g b / 20%);
   background-color: rgb(from Canvas r g b / 80%);
-  box-shadow: 0 0 4rem 4rem rgb(from Canvas r g b / 50%);
+  box-shadow: 0 0 1rem 1rem rgb(from Canvas r g b / 50%);
 
   /* Increase padding for large display */
   padding-top: max(1rem, min(calc(6vh - 4rem), 1.5rem));
