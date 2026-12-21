@@ -6,12 +6,39 @@
     <link rel="icon" href="resources/icon.png" />
 
     <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="style/global.css" />
+    <link rel="stylesheet" href="style/dialog.css" />
+    <link rel="stylesheet" href="style/button.css" />
     <link rel="stylesheet" href="style/background.css" />
-    <script src="scripts/background.js"></script>
     <script src="scripts/hash_route.js"></script>
+    <script src="scripts/background.js"></script>
   </head>
 
-  <body>
+  <body onclick="if (location.hash === '') location.hash = '#/settings';">
+    <dialog id="settings" closedby="any">
+      <header>
+        <h1>Settings</h1>
+        <button onclick="document.querySelector('#settings').close()">
+          <svg><use href="icons/x-circle.svg#x-circle"></use></svg>
+        </button>
+      </header>
+      <hr />
+
+      <section>
+        <label>
+          <span>
+            <p>About</p>
+            <small>Learn more about this project.</small>
+          </span>
+          <button onclick="location.hash = '#/about'">
+            <svg><use href="icons/globe.svg#globe"></use></svg>
+          </button>
+        </label>
+      </section>
+    </dialog>
+
+    <dialog id="about" closedby="any"></dialog>
+
     <script>
       const routes = ["settings", "about"];
       for (const route of routes) register_route(route)();

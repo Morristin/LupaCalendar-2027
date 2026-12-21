@@ -1,0 +1,29 @@
+dialog button {
+  /* Center SVG */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Fix SVG */
+  padding: 0rem;
+  flex-shrink: 0;
+
+  /* Fit SVG */
+  width: 1.2rem;
+  height: 1.2rem;
+
+  /* Transparent */
+  border-width: 0rem;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+dialog button > svg {
+  /* Must provided */
+  width: 1.2rem;
+  height: 1.2rem;
+  color: CanvasText;
+
+  /* Change cursor style */
+  cursor: pointer;
+}

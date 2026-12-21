@@ -1,0 +1,7 @@
+html {
+  /* Match appearance with system */
+  color-scheme: light dark;
+
+  /* Lupa-themed accent color */
+  accent-color: #f390ad;
+}
