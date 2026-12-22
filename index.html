@@ -101,11 +101,7 @@
       for (const route of routes) register_route(route)();
 
       const options = ["dim_in_dark_mode", "keep_lupa_visible", "keep_calendar_visible"];
-      for (const option of options) register_option(option);
-
-      document.querySelector("#dim_in_dark_mode").addEventListener("click", setup_background);
-      document.querySelector("#keep_lupa_visible").addEventListener("click", setup_background);
-      document.querySelector("#keep_calendar_visible").addEventListener("click", setup_background);
+      for (const option of options) register_option(option, setup_background);
     </script>
   </body>
 </html>
