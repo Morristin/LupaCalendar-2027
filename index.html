@@ -11,7 +11,9 @@
     <link rel="stylesheet" href="style/global.css" />
     <link rel="stylesheet" href="style/dialog.css" />
     <link rel="stylesheet" href="style/button.css" />
+    <link rel="stylesheet" href="style/option.css" />
 
+    <script src="scripts/options.js"></script>
     <script src="scripts/hash_route.js"></script>
     <script src="scripts/background.js"></script>
   </head>
@@ -81,6 +83,12 @@
 
       const routes = ["settings", "about"];
       for (const route of routes) register_route(route)();
+
+      const options = ["keep_lupa_visible", "keep_calendar_visible"];
+      for (const option of options) register_option(option);
+
+      document.querySelector("#keep_lupa_visible").addEventListener("click", setup_background);
+      document.querySelector("#keep_calendar_visible").addEventListener("click", setup_background);
     </script>
   </body>
 </html>
