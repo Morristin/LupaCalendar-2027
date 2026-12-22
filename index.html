@@ -123,6 +123,28 @@
       </section>
     </dialog>
 
+    <dialog id="help" closedby="none">
+      <header>
+        <h1 id="help-prompt">Oops... it's not 2027?</h1>
+        <button onclick="document.querySelector('#help').close()">
+          <svg><use href="icons/calendar-slash.svg#calendar-slash"></use></svg>
+        </button>
+      </header>
+      <hr />
+
+      <section>
+        <label>
+          <span>
+            <p>This calendar is made for 2027.</p>
+            <small>May try a random month as a sneak peek?</small>
+          </span>
+          <button onclick="location.href = location.origin + '?month=' + Math.floor(Math.random() * 12)">
+            <svg><use href="icons/shuffle.svg#shuffle"></use></svg>
+          </button>
+        </label>
+      </section>
+    </dialog>
+
     <script>
       function setup_background() {
         const specific_month = new URL(location.href).searchParams.get("month");
@@ -137,13 +159,18 @@
 
     <script>
       const specific_month = new URL(location.href).searchParams.get("month");
-      if (!specific_month && new Date().getFullYear() < 2027) alert("2027 has not come yet ฅ(≧ω≦)ฅ");
-      else if (!specific_month && new Date().getFullYear() > 2027) alert("2027 has been past already ฅ(≧ω≦)ฅ");
+      if (!specific_month && location.hash === "" && new Date().getFullYear() !== 2027) location.hash = "#/help";
+
+      if (location.hash === "#/help") {
+        const help_prompt = document.querySelector("#help-prompt");
+        if (new Date().getFullYear() < 2027) help_prompt.textContent = "2027 has not come yet ฅ(≧ω≦)ฅ";
+        else if (new Date().getFullYear() > 2027) help_prompt.textContent = "2027 has been past already ฅ(≧ω≦)ฅ";
+      }
 
       setup_background();
       window.addEventListener("resize", setup_background);
 
-      const routes = ["settings", "about"];
+      const routes = ["help", "settings", "about"];
       for (const route of routes) register_route(route)();
 
       const options = ["dim_in_dark_mode", "keep_lupa_visible", "keep_calendar_visible"];
