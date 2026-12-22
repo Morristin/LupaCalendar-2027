@@ -1,0 +1,7 @@
+/* Dim down background in dark theme */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-blend-mode: multiply;
+    background-color: rgb(from black 0 0 0 / 20%);
+  }
+}
