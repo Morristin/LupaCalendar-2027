@@ -6,10 +6,12 @@
     <link rel="icon" href="resources/icon.png" />
 
     <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="style/background.css" />
+
     <link rel="stylesheet" href="style/global.css" />
     <link rel="stylesheet" href="style/dialog.css" />
     <link rel="stylesheet" href="style/button.css" />
-    <link rel="stylesheet" href="style/background.css" />
+
     <script src="scripts/hash_route.js"></script>
     <script src="scripts/background.js"></script>
   </head>
@@ -27,8 +29,30 @@
       <section>
         <label>
           <span>
+            <p>Lock focus on lupa</p>
+            <small>Centers Lupa. May crop parts of the calendar.</small>
+          </span>
+          <button class="checkbox" id="keep_lupa_visible">
+            <svg class="unchecked"><use href="icons/square.svg#square"></use></svg>
+            <svg class="ischecked"><use href="icons/check-square.svg#check-square"></use></svg>
+          </button>
+        </label>
+
+        <label>
+          <span>
+            <p>Lock focus on calendar</p>
+            <small>Keeps the calendar visible. Overrides the "Focus Lupa" option.</small>
+          </span>
+          <button class="checkbox" id="keep_calendar_visible">
+            <svg class="unchecked"><use href="icons/square.svg#square"></use></svg>
+            <svg class="ischecked"><use href="icons/check-square.svg#check-square"></use></svg>
+          </button>
+        </label>
+
+        <label>
+          <span>
             <p>About</p>
-            <small>Learn more about this project.</small>
+            <small>Learn more about this project: this site, the calendars, or <em>Lupa</em>?</small>
           </span>
           <button onclick="location.hash = '#/about'">
             <svg><use href="icons/globe.svg#globe"></use></svg>
