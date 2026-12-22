@@ -1,0 +1,8 @@
+{
+  "$schema": "https://www.schemastore.org/prettierrc.json",
+
+  "printWidth": 240,
+  "bracketSameLine": true,
+  "objectWrap": "collapse",
+  "quoteProps": "consistent"
+}
