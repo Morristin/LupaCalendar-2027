@@ -7,14 +7,174 @@
 
     <meta name="viewport" content="width=device-width" />
     <link rel="stylesheet" href="style/background.css" />
+    <link rel="stylesheet" href="style/dim_in_dark.css" id="dim_in_dark_css" />
+
+    <link rel="stylesheet" href="style/global.css" />
+    <link rel="stylesheet" href="style/dialog.css" />
+    <link rel="stylesheet" href="style/button.css" />
+    <link rel="stylesheet" href="style/option.css" />
+
+    <script src="scripts/options.js"></script>
+    <script src="scripts/hash_route.js"></script>
     <script src="scripts/background.js"></script>
   </head>
 
-  <body>
+  <body onclick="if (location.hash === '') location.hash = '#/settings';">
+    <dialog id="settings" closedby="any">
+      <header>
+        <h1>Settings</h1>
+        <button onclick="document.querySelector('#settings').close()">
+          <svg><use href="icons/x-circle.svg#x-circle"></use></svg>
+        </button>
+      </header>
+      <hr />
+
+      <section>
+        <label>
+          <span>
+            <p>Dim in dark mode</p>
+            <small>Slightly reduce brightness when dark mode is enabled.</small>
+          </span>
+          <button class="checkbox" id="dim_in_dark_mode">
+            <svg class="unchecked"><use href="icons/square.svg#square"></use></svg>
+            <svg class="ischecked"><use href="icons/check-square.svg#check-square"></use></svg>
+          </button>
+        </label>
+
+        <label>
+          <span>
+            <p>Lock focus on lupa</p>
+            <small>Centers Lupa. May crop parts of the calendar.</small>
+          </span>
+          <button class="checkbox" id="keep_lupa_visible">
+            <svg class="unchecked"><use href="icons/square.svg#square"></use></svg>
+            <svg class="ischecked"><use href="icons/check-square.svg#check-square"></use></svg>
+          </button>
+        </label>
+
+        <label>
+          <span>
+            <p>Lock focus on calendar</p>
+            <small>Keeps the calendar visible. Overrides the "Focus Lupa" option.</small>
+          </span>
+          <button class="checkbox" id="keep_calendar_visible">
+            <svg class="unchecked"><use href="icons/square.svg#square"></use></svg>
+            <svg class="ischecked"><use href="icons/check-square.svg#check-square"></use></svg>
+          </button>
+        </label>
+
+        <label>
+          <span>
+            <p>About</p>
+            <small>Learn more about this project: this site, the calendars, or <em>Lupa</em>?</small>
+          </span>
+          <button onclick="location.hash = '#/about'">
+            <svg><use href="icons/seal-question.svg#seal-question"></use></svg>
+          </button>
+        </label>
+      </section>
+    </dialog>
+
+    <dialog id="about" closedby="any">
+      <header>
+        <h1>About</h1>
+        <button onclick="document.querySelector('#about').close()">
+          <svg><use href="icons/x-circle.svg#x-circle"></use></svg>
+        </button>
+      </header>
+      <hr />
+
+      <section>
+        <label>
+          <span>
+            <p>Calendar artwork by <strong>@모냐미 Monyami</strong></p>
+            <small>Follow @모냐미 Monyami on X for more updates!</small>
+          </span>
+          <button>
+            <svg onclick="window.open('https://x.com/monyami_')">
+              <use href="icons/social-media/x-logo.svg#x-logo"></use>
+            </svg>
+          </button>
+        </label>
+
+        <label>
+          <span>
+            <p>Calendar sourced from <strong>Pixiv</strong></p>
+            <small>Download the original calendar images if you'd like.</small>
+          </span>
+          <button>
+            <svg onclick="window.open('https://www.pixiv.net/artworks/153066665')">
+              <use href="icons/social-media/cloud-arrow-down.svg#cloud-arrow-down"></use>
+            </svg>
+          </button>
+        </label>
+
+        <label>
+          <span>
+            <p>Site built by <strong>@Morristin Lavender</strong></p>
+            <small>No tracking or data collection. Open source on GitHub.</small>
+          </span>
+          <button>
+            <svg onclick="window.open('https://github.com/Morristin/LupaCalendar-2027')">
+              <use href="icons/social-media/github-logo.svg#github-logo"></use>
+            </svg>
+          </button>
+        </label>
+      </section>
+    </dialog>
+
+    <dialog id="help" closedby="none">
+      <header>
+        <h1 id="help-prompt">Oops... it's not 2027?</h1>
+        <button onclick="document.querySelector('#help').close()">
+          <svg><use href="icons/calendar-slash.svg#calendar-slash"></use></svg>
+        </button>
+      </header>
+      <hr />
+
+      <section>
+        <label>
+          <span>
+            <p>This calendar is made for 2027.</p>
+            <small>May try a random month as a sneak peek?</small>
+          </span>
+          <button onclick="location.href = location.origin + '?month=' + Math.floor(Math.random() * 12)">
+            <svg><use href="icons/shuffle.svg#shuffle"></use></svg>
+          </button>
+        </label>
+      </section>
+    </dialog>
+
     <script>
-      const current_year = new Date().getFullYear();
-      const current_month = new Date().getMonth() + 1;
-      setup_background(current_year, current_month);
+      function setup_background() {
+        const specific_month = new URL(location.href).searchParams.get("month");
+        if (specific_month !== null) return change_background(2027, specific_month);
+        else change_background(new Date().getFullYear(), new Date().getMonth() + 1);
+
+        const dim_in_dark_css = document.querySelector("#dim_in_dark_css");
+        const dim_in_dark_button = document.querySelector("#dim_in_dark_mode");
+        dim_in_dark_css.disabled = !dim_in_dark_button.classList.contains("option_enabled");
+      }
+    </script>
+
+    <script>
+      const specific_month = new URL(location.href).searchParams.get("month");
+      if (!specific_month && location.hash === "" && new Date().getFullYear() !== 2027) location.hash = "#/help";
+
+      if (location.hash === "#/help") {
+        const help_prompt = document.querySelector("#help-prompt");
+        if (new Date().getFullYear() < 2027) help_prompt.textContent = "2027 has not come yet ฅ(≧ω≦)ฅ";
+        else if (new Date().getFullYear() > 2027) help_prompt.textContent = "2027 has been past already ฅ(≧ω≦)ฅ";
+      }
+
+      setup_background();
+      window.addEventListener("resize", setup_background);
+
+      const routes = ["help", "settings", "about"];
+      for (const route of routes) register_route(route)();
+
+      const options = ["dim_in_dark_mode", "keep_lupa_visible", "keep_calendar_visible"];
+      for (const option of options) register_option(option, setup_background);
     </script>
   </body>
 </html>
