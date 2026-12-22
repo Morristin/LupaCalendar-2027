@@ -42,6 +42,14 @@ dialog > section > label {
   min-width: 12rem;
 }
 
+dialog > section {
+  display: flex;
+  flex-direction: column;
+
+  /* Keep gap */
+  row-gap: 1rem;
+}
+
 dialog > section > label > span {
   display: flex;
   flex-direction: column;
@@ -70,6 +78,7 @@ dialog > header > h1 {
 
 dialog > section > label > span > p {
   margin: 0rem;
+  margin-bottom: 0.25rem;
 }
 
 dialog > section > label > span > small {
