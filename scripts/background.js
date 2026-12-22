@@ -25,8 +25,13 @@ function change_background(current_year, current_month) {
   const lupa_position_x = { 1: "center", 2: "61.80%", 3: "38.20%", 4: "center", 5: "38.20%", 6: "center", 7: "61.80%", 8: "38.20%", 9: "center", 10: "61.80%", 11: "38.20%", 12: "61.80%" };
   const lupa_position_y = { 1: "61.80%", 2: "38.20%", 3: "center", 4: "38.20%", 5: "38.20%", 6: "61.80%", 7: "61.80%", 8: "38.20%", 9: "bottom", 10: "38.20%", 11: "bottom", 12: "38.20%" };
 
-  const focus_position_x = (window.innerHeight / window.innerWidth < 1 ? calendar_position_x : lupa_position_x)[current_month];
-  const focus_position_y = (window.innerHeight / window.innerWidth > 0.382 ? calendar_position_y : lupa_position_y)[current_month];
+  const keep_lupa_visible = localStorage.getItem("keep_lupa_visible") === "true";
+  const keep_calendar_visible = localStorage.getItem("keep_calendar_visible") === "true";
+  const use_lupa_for_position_x = !keep_calendar_visible && (keep_lupa_visible || window.innerHeight / window.innerWidth > (1.618 * 1080) / 1920);
+  const use_lupa_for_position_y = !keep_calendar_visible && (keep_lupa_visible || window.innerHeight / window.innerWidth < 0.382);
+
+  const focus_position_x = (use_lupa_for_position_x ? lupa_position_x : calendar_position_x)[current_month];
+  const focus_position_y = (use_lupa_for_position_y ? lupa_position_y : calendar_position_y)[current_month];
   adjust_background(document.body, 1080, 1920, focus_position_x, focus_position_y);
   return `Set background using calendar image for ${current_month_long_name}.`;
 }
