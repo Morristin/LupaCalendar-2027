@@ -1,0 +1,8 @@
+.checkbox > svg {
+  display: none;
+}
+
+.checkbox:is(.option_enabled) > .ischecked,
+.checkbox:not(.option_enabled) > .unchecked {
+  display: initial;
+}
