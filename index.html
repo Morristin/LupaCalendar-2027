@@ -75,7 +75,53 @@
       </section>
     </dialog>
 
-    <dialog id="about" closedby="any"></dialog>
+    <dialog id="about" closedby="any">
+      <header>
+        <h1>About</h1>
+        <button onclick="document.querySelector('#about').close()">
+          <svg><use href="icons/x-circle.svg#x-circle"></use></svg>
+        </button>
+      </header>
+      <hr />
+
+      <section>
+        <label>
+          <span>
+            <p>Calendar artwork by <strong>@모냐미 Monyami</strong></p>
+            <small>Follow @모냐미 Monyami on X for more updates!</small>
+          </span>
+          <button>
+            <svg onclick="window.open('https://x.com/monyami_')">
+              <use href="icons/social-media/x-logo.svg#x-logo"></use>
+            </svg>
+          </button>
+        </label>
+
+        <label>
+          <span>
+            <p>Calendar sourced from <strong>Pixiv</strong></p>
+            <small>Download the original calendar images if you'd like.</small>
+          </span>
+          <button>
+            <svg onclick="window.open('https://www.pixiv.net/artworks/153066665')">
+              <use href="icons/social-media/cloud-arrow-down.svg#cloud-arrow-down"></use>
+            </svg>
+          </button>
+        </label>
+
+        <label>
+          <span>
+            <p>Site built by <strong>@Morristin Lavender</strong></p>
+            <small>No tracking or data collection. Open source on GitHub.</small>
+          </span>
+          <button>
+            <svg onclick="window.open('https://github.com/Morristin/LupaCalendar-2027')">
+              <use href="icons/social-media/github-logo.svg#github-logo"></use>
+            </svg>
+          </button>
+        </label>
+      </section>
+    </dialog>
 
     <script>
       function setup_background() {
