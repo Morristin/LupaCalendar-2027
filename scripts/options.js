@@ -1,9 +1,6 @@
 function register_option(option, refresh_page_function = null) {
   const option_button = document.querySelector(`#${option}`);
 
-  // If local storage does not exist, store default value to local storage.
-  if (localStorage.getItem(`${option}`) === null) localStorage.setItem(`${option}`, default_value);
-
   // Initialize the button state with local storage.
   if (localStorage.getItem(`${option}`) === "true") option_button.classList.add("option_enabled");
 
