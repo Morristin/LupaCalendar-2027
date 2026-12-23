@@ -10,15 +10,15 @@ function change_background(current_year, current_month) {
   }
 
   if (current_year !== 2027) {
-    document.body.style.backgroundImage = `url("resources/blank.png")`;
+    document.body.style.backgroundImage = `url("resources/blank.jpeg")`;
     adjust_background(document.body, 1000, 1500, "61.8%", "center");
     return `Use blank background as current year is not 2027.`;
   }
 
-  // Background images are named with format "0x - LongMonthFormat.png".
+  // Background images are named with format "0x - LongMonthFormat.jpeg".
   const background_image_index = String(current_month).padStart(2, "0");
   const current_month_long_name = Intl.DateTimeFormat("en-US", { month: "long" }).format(new Date(2027, current_month - 1, 1));
-  document.body.style.backgroundImage = `url("resources/calendar/2027/${background_image_index} ${current_month_long_name}.png")`;
+  document.body.style.backgroundImage = `url("resources/calendar/2027/${background_image_index} ${current_month_long_name}.jpeg")`;
 
   const calendar_position_x = { 1: "right", 2: "left", 3: "right", 4: "right", 5: "right", 6: "right", 7: "left", 8: "right", 9: "left", 10: "left", 11: "right", 12: "left" };
   const calendar_position_y = { 1: "top", 2: "top", 3: "top", 4: "bottom", 5: "top", 6: "bottom", 7: "bottom", 8: "bottom", 9: "top", 10: "top", 11: "bottom", 12: "top" };
