@@ -11,7 +11,7 @@ function change_background(current_year, current_month) {
 
   if (current_year !== 2027) {
     document.body.style.backgroundImage = `url("resources/blank.jpeg")`;
-    adjust_background(document.body, 1000, 1500, "61.8%", "center");
+    adjust_background(document.body, 1000, 2000, "38.20%", "center");
     return `Use blank background as current year is not 2027.`;
   }
 
