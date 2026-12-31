@@ -17,12 +17,13 @@
     <script src="scripts/options.js"></script>
     <script src="scripts/hash_route.js"></script>
     <script src="scripts/background.js"></script>
+    <script src="scripts/internationalization.js"></script>
   </head>
 
   <body onclick="if (location.hash === '') location.hash = '#/settings';">
     <dialog id="settings" closedby="any">
       <header>
-        <h1>Settings</h1>
+        <h1 i18n-id="settings/title">Settings</h1>
         <button onclick="document.querySelector('#settings').close()">
           <svg><use href="icons/x-circle.svg#x-circle"></use></svg>
         </button>
@@ -32,8 +33,8 @@
       <section>
         <label>
           <span>
-            <p>Dim in dark mode</p>
-            <small>Slightly reduce brightness when dark mode is enabled.</small>
+            <p i18n-id="settings/dim_in_dark_mode/title">Dim in dark mode</p>
+            <small i18n-id="settings/dim_in_dark_mode/description">Slightly reduce brightness when dark mode is enabled.</small>
           </span>
           <button class="checkbox" id="dim_in_dark_mode">
             <svg class="unchecked"><use href="icons/square.svg#square"></use></svg>
@@ -43,8 +44,8 @@
 
         <label>
           <span>
-            <p>Lock focus on lupa</p>
-            <small>Centers Lupa. May crop parts of the calendar.</small>
+            <p i18n-id="settings/lock_focus_on_lupa/title">Lock focus on lupa</p>
+            <small i18n-id="settings/lock_focus_on_lupa/description">Centers Lupa. May crop parts of the calendar.</small>
           </span>
           <button class="checkbox" id="keep_lupa_visible">
             <svg class="unchecked"><use href="icons/square.svg#square"></use></svg>
@@ -54,8 +55,8 @@
 
         <label>
           <span>
-            <p>Lock focus on calendar</p>
-            <small>Keeps the calendar visible. Overrides the "Focus Lupa" option.</small>
+            <p i18n-id="settings/lock_focus_on_calendar/title">Lock focus on calendar</p>
+            <small i18n-id="settings/lock_focus_on_calendar/description">Keeps the calendar visible. Overrides the "Focus Lupa" option.</small>
           </span>
           <button class="checkbox" id="keep_calendar_visible">
             <svg class="unchecked"><use href="icons/square.svg#square"></use></svg>
@@ -65,8 +66,8 @@
 
         <label>
           <span>
-            <p>About</p>
-            <small>Learn more about this project: this site, the calendars, or <em>Lupa</em>?</small>
+            <p i18n-id="settings/about/title">About</p>
+            <small i18n-id="settings/about/description">Learn more about this project: this site, the calendars, or <em>Lupa</em>?</small>
           </span>
           <button onclick="location.hash = '#/about'">
             <svg><use href="icons/seal-question.svg#seal-question"></use></svg>
@@ -77,7 +78,7 @@
 
     <dialog id="about" closedby="any">
       <header>
-        <h1>About</h1>
+        <h1 i18n-id="about/title">About</h1>
         <button onclick="document.querySelector('#about').close()">
           <svg><use href="icons/x-circle.svg#x-circle"></use></svg>
         </button>
@@ -87,8 +88,8 @@
       <section>
         <label>
           <span>
-            <p>Calendar artwork by <strong>@모냐미 Monyami</strong></p>
-            <small>Follow @모냐미 Monyami on X for more updates!</small>
+            <p i18n-id="about/calendar_artwork/title">Calendar artwork by <strong>@모냐미 Monyami</strong></p>
+            <small i18n-id="about/calendar_artwork/description">Follow @모냐미 Monyami on X for more updates!</small>
           </span>
           <button>
             <svg onclick="window.open('https://x.com/monyami_')">
@@ -99,8 +100,8 @@
 
         <label>
           <span>
-            <p>Calendar sourced from <strong>Pixiv</strong></p>
-            <small>Download the original calendar images if you'd like.</small>
+            <p i18n-id="about/calendar_source/title">Calendar sourced from <strong>Pixiv</strong></p>
+            <small i18n-id="about/calendar_source/description">Download the original calendar images if you'd like.</small>
           </span>
           <button>
             <svg onclick="window.open('https://www.pixiv.net/artworks/153066665')">
@@ -111,8 +112,8 @@
 
         <label>
           <span>
-            <p>Site built by <strong>@Morristin Lavender</strong></p>
-            <small>No tracking or data collection. Open source on GitHub.</small>
+            <p i18n-id="about/site_owner/title">Site built by <strong>@Morristin Lavender</strong></p>
+            <small i18n-id="about/site_owner/description">No tracking or data collection. Open source on GitHub.</small>
           </span>
           <button>
             <svg onclick="window.open('https://github.com/Morristin/LupaCalendar-2027')">
@@ -135,8 +136,8 @@
       <section>
         <label>
           <span>
-            <p>This calendar is made for 2027.</p>
-            <small>May try a random month as a sneak peek?</small>
+            <p i18n-id="help/calendar_range/title">This calendar is made for 2027.</p>
+            <small i18n-id="help/calendar_range/suggestion">Click the button to try a random month!</small>
           </span>
           <button onclick="location.href = location.origin + '?month=' + Math.floor(Math.random() * 12)">
             <svg><use href="icons/shuffle.svg#shuffle"></use></svg>
@@ -169,6 +170,8 @@
 
       setup_background();
       window.addEventListener("resize", setup_background);
+
+      translate_website();
 
       const routes = ["help", "settings", "about"];
       for (const route of routes) register_route(route)();
