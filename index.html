@@ -126,7 +126,8 @@
 
     <dialog id="help" closedby="none">
       <header>
-        <h1 id="help-prompt">Oops... it's not 2027?</h1>
+        <h1 id="help-prompt-past" i18n-id="help/prompt/past" hidden="hidden">2027 has not come yet ฅ(≧ω≦)ฅ</h1>
+        <h1 id="help-prompt-future" i18n-id="help/prompt/future" hidden="hidden">2027 has been past already ฅ(≧ω≦)ฅ</h1>
         <button onclick="document.querySelector('#help').close()">
           <svg><use href="icons/calendar-slash.svg#calendar-slash"></use></svg>
         </button>
@@ -163,9 +164,8 @@
       if (!specific_month && location.hash === "" && new Date().getFullYear() !== 2027) location.hash = "#/help";
 
       if (location.hash === "#/help") {
-        const help_prompt = document.querySelector("#help-prompt");
-        if (new Date().getFullYear() < 2027) help_prompt.textContent = "2027 has not come yet ฅ(≧ω≦)ฅ";
-        else if (new Date().getFullYear() > 2027) help_prompt.textContent = "2027 has been past already ฅ(≧ω≦)ฅ";
+        if (new Date().getFullYear() < 2027) document.querySelector("#help-prompt-past").hidden = "";
+        else if (new Date().getFullYear() > 2027) document.querySelector("#help-prompt-future").hidden = "";
       }
 
       setup_background();

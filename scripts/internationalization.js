@@ -18,6 +18,8 @@ const internationalizations = {
     "about/site_owner/title": "本站由 @茉莉司汀 搭建",
     "about/site_owner/description": "本站不跟踪您或收集任何数据。本站源代码在 GitHub 上开放。",
 
+    "help/prompt/past": "2027 年正在路上 ฅ(≧ω≦)ฅ",
+    "help/prompt/future": "2027 年已经过完了哦 ฅ(≧ω≦)ฅ",
     "help/calendar_range/title": "此日历面向 2027 制作",
     "help/calendar_range/suggestion": "您可以点击按钮加载随机月份体验！",
   },
