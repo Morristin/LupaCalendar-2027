@@ -177,7 +177,8 @@
       for (const route of routes) register_route(route)();
 
       const options = ["dim_in_dark_mode", "keep_lupa_visible", "keep_calendar_visible"];
-      for (const option of options) register_option(option, setup_background);
+      const default_on_options = ["dim_in_dark_mode"];
+      for (const option of options) register_option(option, setup_background, default_on_options.includes(option));
     </script>
   </body>
 </html>
