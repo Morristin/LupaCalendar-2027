@@ -140,7 +140,7 @@
             <p i18n-id="help/calendar_range/title">This calendar is made for 2027.</p>
             <small i18n-id="help/calendar_range/suggestion">Click the button to try a random month!</small>
           </span>
-          <button onclick="location.href = location.origin + '?month=' + Math.floor(Math.random() * 12)">
+          <button onclick="location.href = location.origin + '?month=' + Math.ceil(Math.random() * 11)">
             <svg><use href="icons/shuffle.svg#shuffle"></use></svg>
           </button>
         </label>
@@ -177,7 +177,8 @@
       for (const route of routes) register_route(route)();
 
       const options = ["dim_in_dark_mode", "keep_lupa_visible", "keep_calendar_visible"];
-      for (const option of options) register_option(option, setup_background);
+      const default_on_options = ["dim_in_dark_mode"];
+      for (const option of options) register_option(option, setup_background, default_on_options.includes(option));
     </script>
   </body>
 </html>
